@@ -112,9 +112,9 @@ def load_data(csv_path):
         df["Dimension (mm)"] = pd.to_numeric(df["Dimension (mm)"], errors="coerce")
 
         for col in ["Ruler (or Issuer)", "Reign", "Metal", "Mint", "Date of Issue"]:
-            df[col].fillna("Unknown", inplace=True)
+            df[col] = df[col].astype("string").fillna("Unknown")
         for col in ["Weight (g)", "Dimension (mm)"]:
-            df[col].fillna(0, inplace=True)
+            df[col] = df[col].fillna(0)
 
         # Function to convert Arabic calendar years to Gregorian
         def convert_to_gregorian(value):
