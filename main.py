@@ -198,7 +198,7 @@ def sidebar_filters(df):
             filtered_df = filtered_df[filtered_df["Metal"].isin(selected_metals)]
         
         # Apply reign filter
-        if reigns and years:
+        if not filtered_df.empty and reigns and years:
             filtered_df = filtered_df[
                 filtered_df["Reign"].apply(
                     lambda x: selected_years[0] <= int(x.split('–')[0]) <= selected_years[1]

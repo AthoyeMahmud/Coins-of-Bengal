@@ -14,6 +14,10 @@ class MuseumTest(unittest.TestCase):
         coins = app.dataframe[0].value
         self.assertFalse(coins.isna().any().any())
 
+        app.sidebar.multiselect[0].set_value([]).run()
+        self.assertFalse(app.exception)
+        self.assertTrue(app.dataframe[0].value.empty)
+
         app.sidebar.multiselect[0].set_value(["Unknown"]).run()
         self.assertFalse(app.exception)
         metals = app.dataframe[0].value["Metal"]
